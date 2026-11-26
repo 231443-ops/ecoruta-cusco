@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoRuta Cusco - Registro</title>
+<style>
+body{font-family:Inter,system-ui,sans-serif;background:#eef5f1;margin:0;display:grid;place-items:center;min-height:100vh}
+main{background:#fff;padding:32px;border-radius:16px;width:340px;box-shadow:0 8px 30px #0d3b2e22;border-top:6px solid #1f8a5b}
+h1{margin:0;color:#0d3b2e;font-size:24px}p.sub{color:#5b6b66;margin:4px 0 18px}
+label{display:block;font-size:13px;font-weight:600;color:#0d3b2e;margin-top:12px}
+input{width:100%;box-sizing:border-box;padding:10px;margin-top:4px;border:1px solid #c7d6cf;border-radius:8px;font:inherit}
+button{width:100%;margin-top:20px;padding:12px;border:0;border-radius:8px;background:#1f8a5b;color:#fff;font-weight:700;font-size:15px}
+#msg{margin-top:14px;font-size:14px;text-align:center}.ok{color:#1f8a5b}.mal{color:#b3261e}
+</style></head><body><main>
+<h1>EcoRuta Cusco</h1><p class="sub">Registro de ciudadano</p>
+<form id="f">
+<label>Nombre completo<input name="nombre" required></label>
+<label>Correo<input name="correo" type="email" required></label>
+<label>Contraseña (mínimo 8)<input name="clave" type="password" minlength="8" required></label>
+<button>Registrarme</button>
+</form><div id="msg" role="status"></div></main>
+<script>
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const m = document.getElementById('msg');
+  try {
+    const r = await fetch('/api/usuarios', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(Object.fromEntries(new FormData(e.target)))});
+    const j = await r.json();
+    m.className = r.ok ? 'ok' : 'mal';
+    m.textContent = r.ok ? 'Usuario registrado: ' + j.nombre : j.error;
+  } catch { m.className = 'mal'; m.textContent = 'No se pudo conectar con el servidor'; }
+});
+</script></body></html>
