@@ -4,9 +4,10 @@ from pathlib import Path
 
 from .db import conectar
 from .usuarios import ErrorValidacion, registrar
+from .zonas import registrar_zona
 
 WEB = Path(__file__).resolve().parent.parent / "web"
-RUTAS_POST = {"/api/usuarios": registrar}
+RUTAS_POST = {"/api/usuarios": registrar, "/api/zonas": registrar_zona}
 
 
 def crear_servidor(puerto=8000, ruta_db="ecoruta.db"):
